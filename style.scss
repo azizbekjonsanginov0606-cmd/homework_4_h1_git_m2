@@ -1,0 +1,362 @@
+*{
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+}
+
+$aligns: start, center, end, justify;
+$colors: red, blue, green, yellow, black, white, orange, gray;
+$borderStyles: solid, dotted, dashed, double, none;
+$displays: flex, inline, block, none, grid;
+$justifies: start, center, end, space-between, space-around, space-evenly;
+$directions: row, row-reverse, column, column-reverse;
+$wraps: wrap, nowrap, wrap-reverse;
+$positions: absolute, relative, fixed, sticky;
+$colormap: (
+  asosi:#e9f3f6,
+  primary: #69B99D,
+  secondary: yellow, 
+  error: red,
+  success: #D4EDDA,
+  btn:#38BFF2,
+  cabut:#5096FF,
+  zard:#FFB359,
+  noringi:#FF6F50,
+  sabz:#4BD071,
+  gigari:#4B77B9,
+  gulob:#AF93FF,
+);
+
+@each $colorkey, $colorval in $colormap{
+  .text-#{$colorkey}{
+    color: #{$colorval};
+  }
+  .bg-#{$colorkey}{
+    background-color: #{$colorval};
+  }
+
+}
+.bx{
+  border-left:1px solid #EAF2F5;
+  border-right:1px solid #EAF2F5;
+}
+.by{
+  border-top:1px solid #EAF2F5;
+  border-bottom:1px solid #EAF2F5;
+}
+.btn{
+  padding: 15px 30px;
+  border-radius: 85px;
+  border:none;
+  font-size: 20px;
+  color:#fff;
+}
+.m-auto{
+  margin: auto;
+}
+.max-w-1200{
+  max-width: 1200px;
+}
+.max-w-650{
+  max-width: 650px;
+}
+.max-w-1000{
+  max-width: 1000px;
+}
+.w-800{
+  width: 800px;
+}
+@each $position in $positions {
+  .#{$position} {
+    position: #{$position};
+  }
+}
+
+@each $direction in $directions {
+  .flex-#{$direction} {
+    flex-direction: #{$direction};
+  }
+}
+
+@each $wrap in $wraps {
+  .flex-#{$wrap} {
+    flex-wrap: #{$wrap};
+  }
+}
+
+@each $justify in $justifies {
+  .justify-#{$justify} {
+    justify-content: #{$justify};
+  }
+  .items-#{$justify} {
+    align-items: #{$justify};
+  }
+}
+
+@each $display in $displays {
+  .#{$display} {
+    display: #{$display};
+  }
+}
+
+@each $align in $aligns {
+  .text-#{$align} {
+    text-align: #{$align};
+  }
+}
+
+@each $border in $borderStyles {
+  .border-#{$border} {
+    border-style: #{$border};
+  }
+}
+
+@each $color in $colors {
+  .text-#{$color} {
+    color: $color;
+  }
+  .bg-#{$color} {
+    background-color: #{$color};
+  }
+  .border-#{$color} {
+    border-color: #{$color};
+  }
+}
+
+@for $i from 1 through 100 {
+  .gap-#{$i} {
+    gap: #{$i}px;
+  }
+  .text-#{$i} {
+    font-size: #{$i}px;
+  }
+  .rounded-#{$i} {
+    border-radius: #{$i}px;
+  }
+
+  .m-#{$i} {
+    margin: #{$i * 5}px;
+  }
+  .mt-#{$i} {
+    margin-top: #{$i * 5}px;
+  }
+  .mb-#{$i} {
+    margin-bottom: #{$i * 5}px;
+  }
+  .ml-#{$i} {
+    margin-left: #{$i * 5}px;
+  }
+  .mr-#{$i} {
+    margin-right: #{$i * 5}px;
+  }
+  .my-#{$i} {
+    margin-top: #{$i * 5}px;
+    margin-bottom: #{$i * 5}px;
+  }
+  .mx-#{$i} {
+    margin-left: #{$i * 5}px;
+    margin-right: #{$i * 5}px;
+  }
+
+  .p-#{$i} {
+    padding: #{$i * 5}px;
+  }
+  .pt-#{$i} {
+    padding-top: #{$i * 5}px;
+  }
+  .pb-#{$i} {
+    padding-bottom: #{$i * 5}px;
+  }
+  .pl-#{$i} {
+    padding-left: #{$i * 5}px;
+  }
+  .pr-#{$i} {
+    padding-right: #{$i * 5}px;
+  }
+  .py-#{$i} {
+    padding-top: #{$i * 5}px;
+    padding-bottom: #{$i * 5}px;
+  }
+  .px-#{$i} {
+    padding-left: #{$i * 5}px;
+    padding-right: #{$i * 5}px;
+  }
+
+  .border-#{$i} {
+    border-width: #{$i}px;
+  }
+  .w-#{$i} {
+    width: #{$i * 5}px;
+  }
+  .h-#{$i} {
+    height: #{$i * 5}px;
+  }
+  .width-#{$i} {
+    width: $i * 1%;
+  }
+
+  .t-#{$i} {
+    top: #{$i * 5}px;
+  }
+  .b-#{$i} {
+    bottom: #{$i * 5}px;
+  }
+  .l-#{$i} {
+    left: #{$i * 5}px;
+  }
+  .r-#{$i} {
+    right: #{$i * 5}px;
+  }
+  .z-#{$i} {
+    z-index: #{$i};
+  }
+}
+
+@media (max-width: 500px) {
+  @each $position in $positions {
+    .m-#{$position} {
+      position: #{$position};
+    }
+  }
+
+  @each $direction in $directions {
+    .m-flex-#{$direction} {
+      flex-direction: #{$direction};
+    }
+  }
+
+  @each $wrap in $wraps {
+    .m-flex-#{$wrap} {
+      flex-wrap: #{$wrap};
+    }
+  }
+
+  @each $justify in $justifies {
+    .m-justify-#{$justify} {
+      justify-content: #{$justify};
+    }
+    .m-items-#{$justify} {
+      align-items: #{$justify};
+    }
+  }
+
+  @each $display in $displays {
+    .m-#{$display} {
+      display: #{$display};
+    }
+  }
+
+  @each $align in $aligns {
+    .m-text-#{$align} {
+      text-align: #{$align};
+    }
+  }
+
+  @each $border in $borderStyles {
+    .m-border-#{$border} {
+      border-style: #{$border};
+    }
+  }
+
+  @each $color in $colors {
+    .m-text-#{$color} {
+      color: $color;
+    }
+    .m-bg-#{$color} {
+      background-color: #{$color};
+    }
+    .m-border-#{$color} {
+      border-color: #{$color};
+    }
+  }
+
+
+  @for $i from 1 through 100 {
+    .m-gap-#{$i} {
+      gap: #{$i}px;
+    }
+    .m-text-#{$i} {
+      font-size: #{$i}px;
+    }
+    .m-rounded-#{$i} {
+      border-radius: #{$i}px;
+    }
+
+    .m-m-#{$i} {
+      margin: #{$i * 5}px;
+    }
+    .m-mt-#{$i} {
+      margin-top: #{$i * 5}px;
+    }
+    .m-mb-#{$i} {
+      margin-bottom: #{$i * 5}px;
+    }
+    .m-ml-#{$i} {
+      margin-left: #{$i * 5}px;
+    }
+    .m-mr-#{$i} {
+      margin-right: #{$i * 5}px;
+    }
+    .m-my-#{$i} {
+      margin-top: #{$i * 5}px;
+      margin-bottom: #{$i * 5}px;
+    }
+    .m-mx-#{$i} {
+      margin-left: #{$i * 5}px;
+      margin-right: #{$i * 5}px;
+    }
+
+    .m-p-#{$i} {
+      padding: #{$i * 5}px;
+    }
+    .m-pt-#{$i} {
+      padding-top: #{$i * 5}px;
+    }
+    .m-pb-#{$i} {
+      padding-bottom: #{$i * 5}px;
+    }
+    .m-pl-#{$i} {
+      padding-left: #{$i * 5}px;
+    }
+    .m-pr-#{$i} {
+      padding-right: #{$i * 5}px;
+    }
+    .m-py-#{$i} {
+      padding-top: #{$i * 5}px;
+      padding-bottom: #{$i * 5}px;
+    }
+    .m-px-#{$i} {
+      padding-left: #{$i * 5}px;
+      padding-right: #{$i * 5}px;
+    }
+
+    .m-border-#{$i} {
+      border-width: #{$i}px;
+    }
+    .m-w-#{$i} {
+      width: #{$i * 5}px;
+    }
+    .m-h-#{$i} {
+      height: #{$i * 5}px;
+    }
+    .m-width-#{$i} {
+      width: $i * 1%;
+    }
+
+    .m-t-#{$i} {
+      top: #{$i * 5}px;
+    }
+    .m-b-#{$i} {
+      bottom: #{$i * 5}px;
+    }
+    .m-l-#{$i} {
+      left: #{$i * 5}px;
+    }
+    .m-r-#{$i} {
+      right: #{$i * 5}px;
+    }
+    .m-z-#{$i} {
+      z-index: #{$i};
+    }
+  }
+}
